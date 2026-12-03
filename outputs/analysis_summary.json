@@ -1,0 +1,593 @@
+{
+  "dataset": {
+    "total_samples": 10000,
+    "overdue_rate_pct": 12.01
+  },
+  "clustering": {
+    "optimal_k": 5,
+    "selection_reason": "전체 최고 Silhouette은 K=2(0.1374)이나, 비즈니스 페르소나 해석 가능성과 Elbow 완화 구간을 함께 고려하여 K=5(Silhouette=0.1314)를 최적 군집 수로 선정",
+    "k_metrics": [
+      {
+        "k": 2,
+        "inertia": 52274.24,
+        "silhouette_score": 0.1374
+      },
+      {
+        "k": 3,
+        "inertia": 47231.89,
+        "silhouette_score": 0.1232
+      },
+      {
+        "k": 4,
+        "inertia": 43140.46,
+        "silhouette_score": 0.1266
+      },
+      {
+        "k": 5,
+        "inertia": 39830.63,
+        "silhouette_score": 0.1314
+      },
+      {
+        "k": 6,
+        "inertia": 37296.42,
+        "silhouette_score": 0.1339
+      },
+      {
+        "k": 7,
+        "inertia": 35279.32,
+        "silhouette_score": 0.1349
+      },
+      {
+        "k": 8,
+        "inertia": 33690.81,
+        "silhouette_score": 0.1331
+      }
+    ],
+    "explained_variance_ratio": [
+      0.1747,
+      0.1713
+    ],
+    "cumulative_variance_pct": 34.6,
+    "personas": [
+      {
+        "cluster_id": 0,
+        "name": "고위험 연체 집중군",
+        "tag": "High-Risk Overdue",
+        "count": 963,
+        "ratio_pct": 9.63,
+        "mean_age": 44.87,
+        "mean_annual_income": 5029.62,
+        "mean_spending_score": 50.77,
+        "mean_debt_ratio": 0.49,
+        "mean_credit_card_count": 4.94,
+        "mean_overdue_count_6m": 2.17,
+        "overdue_rate_pct": 39.0,
+        "description": "최근 6개월 평균 연체 2.17회로 전 군집 중 압도적으로 높으며, 실제 연체율(39.0%)이 가장 위험한 핵심 관리 대상 세그먼트입니다.",
+        "strategy": "신규 여신 자동 거절·보수적 심사, 조기 경보(EWS) 알림 및 채무조정 상담 연계"
+      },
+      {
+        "cluster_id": 1,
+        "name": "저부채 우량 소비군",
+        "tag": "Low-Debt Prime Spender",
+        "count": 2240,
+        "ratio_pct": 22.4,
+        "mean_age": 46.76,
+        "mean_annual_income": 5013.41,
+        "mean_spending_score": 54.12,
+        "mean_debt_ratio": 0.22,
+        "mean_credit_card_count": 3.02,
+        "mean_overdue_count_6m": 0.3,
+        "overdue_rate_pct": 3.0,
+        "description": "평균 부채 비율이 0.22로 가장 낮고 소비 점수(54.1점)가 활발하며, 실제 연체율(3.0%)이 최저인 최우량 고객군입니다.",
+        "strategy": "프리미엄 신용대출 우대금리 제공, VIP 캐시백 카드 및 자산관리(WM) 상품 교차판매"
+      },
+      {
+        "cluster_id": 2,
+        "name": "고부채 레버리지군",
+        "tag": "High-Debt Leverage",
+        "count": 2269,
+        "ratio_pct": 22.69,
+        "mean_age": 42.52,
+        "mean_annual_income": 4969.22,
+        "mean_spending_score": 44.78,
+        "mean_debt_ratio": 0.76,
+        "mean_credit_card_count": 2.81,
+        "mean_overdue_count_6m": 0.33,
+        "overdue_rate_pct": 16.0,
+        "description": "평균 부채 비율이 0.76로 전 군집 중 가장 높고 연체율(16.0%)도 2번째로 높아, 소득 감소 시 연체 전이 위험이 큰 잠재 위험군입니다.",
+        "strategy": "대환대출·분할상환 전환 안내, 추가 한도 증액 제한 및 DSR 기반 리스크 모니터링 강화"
+      },
+      {
+        "cluster_id": 3,
+        "name": "청년 고소득 다중카드군",
+        "tag": "Young Affluent Multi-Card",
+        "count": 2298,
+        "ratio_pct": 22.98,
+        "mean_age": 31.34,
+        "mean_annual_income": 5280.29,
+        "mean_spending_score": 47.19,
+        "mean_debt_ratio": 0.48,
+        "mean_credit_card_count": 7.12,
+        "mean_overdue_count_6m": 0.33,
+        "overdue_rate_pct": 7.0,
+        "description": "평균 연령 31.3세로 가장 젊으면서 평균 연 소득(5,280만원)이 높고 카드 보유 수(7.1개)가 많으며, 연체율(7.0%)은 양호합니다.",
+        "strategy": "디지털 특화 체크/신용카드 프로모션, 청년 자산형성·투자 상품 연계 및 건전 한도 관리 가이드"
+      },
+      {
+        "cluster_id": 4,
+        "name": "시니어 다중카드 보유군",
+        "tag": "Senior Multi-Card",
+        "count": 2230,
+        "ratio_pct": 22.3,
+        "mean_age": 58.19,
+        "mean_annual_income": 4866.81,
+        "mean_spending_score": 53.18,
+        "mean_debt_ratio": 0.55,
+        "mean_credit_card_count": 7.14,
+        "mean_overdue_count_6m": 0.34,
+        "overdue_rate_pct": 10.0,
+        "description": "평균 연령 58.2세, 보유 신용카드 7.1개로 장년층 다중카드 이용자이며, 중간 수준의 부채 비율(0.55)과 연체율(10.0%)을 보입니다.",
+        "strategy": "다중카드 통합 결제 관리 안내, 은퇴·시니어 맞춤형 안정형 예·적금 및 건강·생활 혜택 카드 제안"
+      }
+    ],
+    "representative_indices": {
+      "0": 861,
+      "1": 8662,
+      "2": 8481,
+      "3": 3010,
+      "4": 3913
+    },
+    "output_files": {
+      "elbow_silhouette": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\clustering_elbow_silhouette.png",
+      "pca_2d": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\clustering_pca_2d.png",
+      "profile_heatmap": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\clustering_profile_heatmap.png"
+    }
+  },
+  "shap": {
+    "model_metrics": {
+      "accuracy": 0.91,
+      "precision": 0.5949,
+      "recall": 0.7833,
+      "f1_score": 0.6763,
+      "roc_auc": 0.9423
+    },
+    "base_value_pos": 0.4989,
+    "sample_size": 1000,
+    "global_importance": [
+      {
+        "feature": "annual_income",
+        "mean_abs_shap": 0.2432,
+        "mean_signed_shap": -0.1559
+      },
+      {
+        "feature": "overdue_count_6m",
+        "mean_abs_shap": 0.1483,
+        "mean_signed_shap": -0.0706
+      },
+      {
+        "feature": "debt_ratio",
+        "mean_abs_shap": 0.1164,
+        "mean_signed_shap": -0.0564
+      },
+      {
+        "feature": "spending_score",
+        "mean_abs_shap": 0.0201,
+        "mean_signed_shap": -0.0194
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.0175,
+        "mean_signed_shap": -0.0171
+      },
+      {
+        "feature": "credit_card_count",
+        "mean_abs_shap": 0.0103,
+        "mean_signed_shap": -0.0097
+      }
+    ],
+    "approve_case": {
+      "case_type": "approve",
+      "customer_index": 3310,
+      "cluster_id": 1,
+      "persona_name": "저부채 우량 소비군",
+      "predicted_overdue_prob": 0.0,
+      "decision": "승인 (저위험)",
+      "actual_is_overdue": 0,
+      "base_value": 0.4989,
+      "shap_sum_plus_base": -0.0,
+      "features": {
+        "age": 67.0,
+        "annual_income": 5592.0,
+        "spending_score": 36.0,
+        "debt_ratio": 0.15,
+        "credit_card_count": 4.0,
+        "overdue_count_6m": 0.0
+      },
+      "top_contributions": [
+        {
+          "feature": "annual_income",
+          "value": 5592.0,
+          "shap_value": -0.1986
+        },
+        {
+          "feature": "overdue_count_6m",
+          "value": 0.0,
+          "shap_value": -0.1375
+        },
+        {
+          "feature": "debt_ratio",
+          "value": 0.15,
+          "shap_value": -0.1256
+        },
+        {
+          "feature": "age",
+          "value": 67.0,
+          "shap_value": -0.0173
+        },
+        {
+          "feature": "spending_score",
+          "value": 36.0,
+          "shap_value": -0.0129
+        },
+        {
+          "feature": "credit_card_count",
+          "value": 4.0,
+          "shap_value": -0.007
+        }
+      ]
+    },
+    "reject_case": {
+      "case_type": "reject",
+      "customer_index": 9679,
+      "cluster_id": 0,
+      "persona_name": "고위험 연체 집중군",
+      "predicted_overdue_prob": 0.8932,
+      "decision": "거절 (고위험)",
+      "actual_is_overdue": 1,
+      "base_value": 0.4989,
+      "shap_sum_plus_base": 0.8932,
+      "features": {
+        "age": 50.0,
+        "annual_income": 1880.0,
+        "spending_score": 60.0,
+        "debt_ratio": 0.56,
+        "credit_card_count": 1.0,
+        "overdue_count_6m": 2.0
+      },
+      "top_contributions": [
+        {
+          "feature": "annual_income",
+          "value": 1880.0,
+          "shap_value": 0.2411
+        },
+        {
+          "feature": "overdue_count_6m",
+          "value": 2.0,
+          "shap_value": 0.233
+        },
+        {
+          "feature": "credit_card_count",
+          "value": 1.0,
+          "shap_value": -0.0422
+        },
+        {
+          "feature": "age",
+          "value": 50.0,
+          "shap_value": -0.0226
+        },
+        {
+          "feature": "debt_ratio",
+          "value": 0.56,
+          "shap_value": -0.0101
+        },
+        {
+          "feature": "spending_score",
+          "value": 60.0,
+          "shap_value": -0.0049
+        }
+      ]
+    },
+    "cluster_representative_cases": [
+      {
+        "case_type": "cluster_0_representative",
+        "customer_index": 861,
+        "cluster_id": 0,
+        "persona_name": "고위험 연체 집중군",
+        "predicted_overdue_prob": 0.4681,
+        "decision": "승인 (저위험)",
+        "actual_is_overdue": 1,
+        "base_value": 0.4989,
+        "shap_sum_plus_base": 0.4681,
+        "features": {
+          "age": 46.0,
+          "annual_income": 4632.0,
+          "spending_score": 36.0,
+          "debt_ratio": 0.49,
+          "credit_card_count": 4.0,
+          "overdue_count_6m": 2.0
+        },
+        "top_contributions": [
+          {
+            "feature": "overdue_count_6m",
+            "value": 2.0,
+            "shap_value": 0.3135
+          },
+          {
+            "feature": "debt_ratio",
+            "value": 0.49,
+            "shap_value": -0.1434
+          },
+          {
+            "feature": "annual_income",
+            "value": 4632.0,
+            "shap_value": -0.126
+          },
+          {
+            "feature": "credit_card_count",
+            "value": 4.0,
+            "shap_value": -0.0441
+          },
+          {
+            "feature": "spending_score",
+            "value": 36.0,
+            "shap_value": -0.0173
+          },
+          {
+            "feature": "age",
+            "value": 46.0,
+            "shap_value": -0.0135
+          }
+        ]
+      },
+      {
+        "case_type": "cluster_1_representative",
+        "customer_index": 8662,
+        "cluster_id": 1,
+        "persona_name": "저부채 우량 소비군",
+        "predicted_overdue_prob": 0.0,
+        "decision": "승인 (저위험)",
+        "actual_is_overdue": 0,
+        "base_value": 0.4989,
+        "shap_sum_plus_base": -0.0,
+        "features": {
+          "age": 42.0,
+          "annual_income": 4748.0,
+          "spending_score": 62.0,
+          "debt_ratio": 0.21,
+          "credit_card_count": 3.0,
+          "overdue_count_6m": 0.0
+        },
+        "top_contributions": [
+          {
+            "feature": "debt_ratio",
+            "value": 0.21,
+            "shap_value": -0.1818
+          },
+          {
+            "feature": "overdue_count_6m",
+            "value": 0.0,
+            "shap_value": -0.1547
+          },
+          {
+            "feature": "annual_income",
+            "value": 4748.0,
+            "shap_value": -0.1392
+          },
+          {
+            "feature": "spending_score",
+            "value": 62.0,
+            "shap_value": -0.0087
+          },
+          {
+            "feature": "age",
+            "value": 42.0,
+            "shap_value": -0.0082
+          },
+          {
+            "feature": "credit_card_count",
+            "value": 3.0,
+            "shap_value": -0.0063
+          }
+        ]
+      },
+      {
+        "case_type": "cluster_2_representative",
+        "customer_index": 8481,
+        "cluster_id": 2,
+        "persona_name": "고부채 레버리지군",
+        "predicted_overdue_prob": 0.0,
+        "decision": "승인 (저위험)",
+        "actual_is_overdue": 0,
+        "base_value": 0.4989,
+        "shap_sum_plus_base": -0.0,
+        "features": {
+          "age": 41.0,
+          "annual_income": 4474.0,
+          "spending_score": 51.0,
+          "debt_ratio": 0.73,
+          "credit_card_count": 3.0,
+          "overdue_count_6m": 0.0
+        },
+        "top_contributions": [
+          {
+            "feature": "overdue_count_6m",
+            "value": 0.0,
+            "shap_value": -0.268
+          },
+          {
+            "feature": "annual_income",
+            "value": 4474.0,
+            "shap_value": -0.2187
+          },
+          {
+            "feature": "debt_ratio",
+            "value": 0.73,
+            "shap_value": 0.0271
+          },
+          {
+            "feature": "spending_score",
+            "value": 51.0,
+            "shap_value": -0.0176
+          },
+          {
+            "feature": "age",
+            "value": 41.0,
+            "shap_value": -0.0124
+          },
+          {
+            "feature": "credit_card_count",
+            "value": 3.0,
+            "shap_value": -0.0093
+          }
+        ]
+      },
+      {
+        "case_type": "cluster_3_representative",
+        "customer_index": 3010,
+        "cluster_id": 3,
+        "persona_name": "청년 고소득 다중카드군",
+        "predicted_overdue_prob": 0.0083,
+        "decision": "승인 (저위험)",
+        "actual_is_overdue": 0,
+        "base_value": 0.4989,
+        "shap_sum_plus_base": 0.0083,
+        "features": {
+          "age": 29.0,
+          "annual_income": 5356.0,
+          "spending_score": 37.0,
+          "debt_ratio": 0.47,
+          "credit_card_count": 7.0,
+          "overdue_count_6m": 0.0
+        },
+        "top_contributions": [
+          {
+            "feature": "annual_income",
+            "value": 5356.0,
+            "shap_value": -0.2269
+          },
+          {
+            "feature": "overdue_count_6m",
+            "value": 0.0,
+            "shap_value": -0.155
+          },
+          {
+            "feature": "debt_ratio",
+            "value": 0.47,
+            "shap_value": -0.0788
+          },
+          {
+            "feature": "spending_score",
+            "value": 37.0,
+            "shap_value": -0.0117
+          },
+          {
+            "feature": "age",
+            "value": 29.0,
+            "shap_value": -0.0107
+          },
+          {
+            "feature": "credit_card_count",
+            "value": 7.0,
+            "shap_value": -0.0073
+          }
+        ]
+      },
+      {
+        "case_type": "cluster_4_representative",
+        "customer_index": 3913,
+        "cluster_id": 4,
+        "persona_name": "시니어 다중카드 보유군",
+        "predicted_overdue_prob": 0.0,
+        "decision": "승인 (저위험)",
+        "actual_is_overdue": 0,
+        "base_value": 0.4989,
+        "shap_sum_plus_base": -0.0,
+        "features": {
+          "age": 55.0,
+          "annual_income": 4696.0,
+          "spending_score": 53.0,
+          "debt_ratio": 0.44,
+          "credit_card_count": 7.0,
+          "overdue_count_6m": 0.0
+        },
+        "top_contributions": [
+          {
+            "feature": "overdue_count_6m",
+            "value": 0.0,
+            "shap_value": -0.1958
+          },
+          {
+            "feature": "annual_income",
+            "value": 4696.0,
+            "shap_value": -0.1577
+          },
+          {
+            "feature": "debt_ratio",
+            "value": 0.44,
+            "shap_value": -0.1179
+          },
+          {
+            "feature": "spending_score",
+            "value": 53.0,
+            "shap_value": -0.0149
+          },
+          {
+            "feature": "credit_card_count",
+            "value": 7.0,
+            "shap_value": -0.0079
+          },
+          {
+            "feature": "age",
+            "value": 55.0,
+            "shap_value": -0.0046
+          }
+        ]
+      }
+    ],
+    "dependence_features": [
+      "annual_income",
+      "overdue_count_6m",
+      "debt_ratio"
+    ],
+    "output_files": {
+      "summary_beeswarm": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_summary_beeswarm.png",
+      "summary_bar": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_summary_bar.png",
+      "local_approve_waterfall": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_local_approve_waterfall.png",
+      "local_reject_waterfall": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_local_reject_waterfall.png",
+      "local_approve_force_html": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_local_approve_force.html",
+      "local_reject_force_html": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_local_reject_force.html",
+      "cluster_representatives_shap": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_cluster_representatives.png",
+      "dependence_annual_income": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_dependence_annual_income.png",
+      "dependence_overdue_count_6m": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_dependence_overdue_count_6m.png",
+      "dependence_debt_ratio": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\shap_dependence_debt_ratio.png"
+    }
+  },
+  "bonus_clustering_comparison": {
+    "sample_size": 2000,
+    "optimal_k_reference": 5,
+    "comparison": [
+      {
+        "algorithm": "K-Means",
+        "n_clusters": 5,
+        "noise_ratio_pct": 0.0,
+        "silhouette_score": 0.1441,
+        "davies_bouldin_index": 1.7723
+      },
+      {
+        "algorithm": "Hierarchical (Ward)",
+        "n_clusters": 5,
+        "noise_ratio_pct": 0.0,
+        "silhouette_score": 0.0579,
+        "davies_bouldin_index": 2.2811
+      },
+      {
+        "algorithm": "DBSCAN (eps=1.35, min=15)",
+        "n_clusters": 2,
+        "noise_ratio_pct": 11.5,
+        "silhouette_score": 0.1006,
+        "davies_bouldin_index": 3.0398
+      }
+    ],
+    "output_file": "C:\\Users\\안재현\\Documents\\24_code\\2609_codyssey\\codyseey-a5-02\\outputs\\bonus_clustering_comparison.png"
+  }
+}
